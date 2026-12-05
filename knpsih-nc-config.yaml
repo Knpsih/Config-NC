@@ -21,8 +21,10 @@ proxy-providers:
       url: http://www.gstatic.com/generate_204
       interval: 300
   PP_Cek:
-    type: file
+    type: http
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/proxy/cek.yaml"
     path: "./providers/proxy/cek.yaml"
+    interval: 86400
     health-check:
       enable: true
       url: http://www.gstatic.com/generate_204
@@ -33,53 +35,77 @@ proxy-providers:
 # ----------------------------------------------------------
 rule-providers:
   RP_Block:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/block.yaml"
     path: "./providers/rule/block.yaml"
+    interval: 86400
   RP_Special:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/special.yaml"
     path: "./providers/rule/special.yaml"
+    interval: 86400
   RP_Game:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/game.yaml"
     path: "./providers/rule/game.yaml"
+    interval: 86400
   RP_Facebook:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/facebook.yaml"
     path: "./providers/rule/facebook.yaml"
+    interval: 86400
   RP_Tiktok:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/tiktok.yaml"
     path: "./providers/rule/tiktok.yaml"
+    interval: 86400
   RP_Youtube:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/youtube.yaml"
     path: "./providers/rule/youtube.yaml"
+    interval: 86400
   RP_Instagram:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/instagram.yaml"
     path: "./providers/rule/instagram.yaml"
+    interval: 86400
   RP_Whatsapp:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/whatsapp.yaml"
     path: "./providers/rule/whatsapp.yaml"
+    interval: 86400
   RP_ID:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/id.yaml"
     path: "./providers/rule/id.yaml"
+    interval: 86400
   RP_NSFW:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/nsfw.yaml"
     path: "./providers/rule/nsfw.yaml"
+    interval: 86400
   RP_Google:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/google.yaml"
     path: "./providers/rule/google.yaml"
+    interval: 86400
   RP_Umum:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/umum.yaml"
     path: "./providers/rule/umum.yaml"
+    interval: 86400
 
 # ----------------------------------------------------------
 # PROXY GROUPS
