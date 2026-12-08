@@ -21,8 +21,10 @@ proxy-providers:
       url: http://www.gstatic.com/generate_204
       interval: 300
   PP_Cek:
-    type: file
+    type: http
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/proxy/cek.yaml"
     path: "./providers/proxy/cek.yaml"
+    interval: 86400
     health-check:
       enable: true
       url: http://www.gstatic.com/generate_204
@@ -33,98 +35,124 @@ proxy-providers:
 # ----------------------------------------------------------
 rule-providers:
   RP_Prio:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/prio.yaml"
     path: "./providers/rule/prio.yaml"
+    interval: 86400
   RP_Block:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/block.yaml"
     path: "./providers/rule/block.yaml"
+    interval: 86400
   RP_Special:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/special.yaml"
     path: "./providers/rule/special.yaml"
+    interval: 86400
   RP_Game:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/game.yaml"
     path: "./providers/rule/game.yaml"
+    interval: 86400
   RP_Facebook:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/facebook.yaml"
     path: "./providers/rule/facebook.yaml"
+    interval: 86400
   RP_Tiktok:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/tiktok.yaml"
     path: "./providers/rule/tiktok.yaml"
+    interval: 86400
   RP_Youtube:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/youtube.yaml"
     path: "./providers/rule/youtube.yaml"
+    interval: 86400
   RP_Instagram:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/instagram.yaml"
     path: "./providers/rule/instagram.yaml"
+    interval: 86400
   RP_Whatsapp:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/whatsapp.yaml"
     path: "./providers/rule/whatsapp.yaml"
+    interval: 86400
   RP_ID:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/id.yaml"
     path: "./providers/rule/id.yaml"
+    interval: 86400
   RP_NSFW:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/nsfw.yaml"
     path: "./providers/rule/nsfw.yaml"
+    interval: 86400
   RP_Google:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/google.yaml"
     path: "./providers/rule/google.yaml"
+    interval: 86400
   RP_Umum:
-    type: file
+    type: http
     behavior: classical
+    url: "https://raw.githubusercontent.com/Knpsih/Config-NC/refs/heads/main/providers/rule/umum.yaml"
     path: "./providers/rule/umum.yaml"
+    interval: 86400
 
 # ----------------------------------------------------------
 # PROXY GROUPS
 # ----------------------------------------------------------
 proxy-groups:
-- name: Special
-  type: fallback
-  lazy: true
-  url: http://www.gstatic.com/generate_204
-  interval: 30
-  use:
-  - PP_ID
-- name: Gaming
-  type: fallback
-  lazy: true
-  url: http://www.gstatic.com/generate_204
-  interval: 30
-  proxies:
-  - DIRECT
-  use:
-  - PP_ID
-  - PP_SG
-- name: SG
-  type: select
-  use:
-  - PP_SG
-- name: ID
-  type: fallback
-  lazy: true
-  url: http://www.gstatic.com/generate_204
-  interval: 30
-  use:
-  - PP_ID
-- name: My Traffic
-  type: fallback
-  lazy: true
-  url: http://www.gstatic.com/generate_204
-  interval: 30
-  use:
-  - PP_SG
-  - PP_ID
+  - name: Special
+    type: fallback
+    lazy: true
+    url: http://www.gstatic.com/generate_204
+    interval: 30
+    use:
+      - PP_ID
+  - name: Gaming
+    type: fallback
+    lazy: true
+    url: http://www.gstatic.com/generate_204
+    interval: 30
+    proxies:
+      - DIRECT
+    use:
+      - PP_ID
+      - PP_SG
+  - name: SG
+    type: select
+    use:
+      - PP_SG
+  - name: ID
+    type: fallback
+    lazy: true
+    url: http://www.gstatic.com/generate_204
+    interval: 30
+    use:
+      - PP_ID
+  - name: My Traffic
+    type: fallback
+    lazy: true
+    url: http://www.gstatic.com/generate_204
+    interval: 30
+    use:
+      - PP_SG
+      - PP_ID
 
 # ----------------------------------------------------------
 # EXPERIMENTAL
@@ -136,31 +164,29 @@ experimental:
 # RULES
 # ----------------------------------------------------------
 rules:
-- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
-- IP-CIDR,192.168.1.0/24,DIRECT,no-resolve
-- IP-CIDR,192.168.16.0/24,DIRECT,no-resolve
-- AND,((NETWORK,udp),(DST-PORT,443)),REJECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,192.168.1.0/24,DIRECT,no-resolve
+  - IP-CIDR,192.168.16.0/24,DIRECT,no-resolve
+  - AND,((NETWORK,udp),(DST-PORT,443)),REJECT
 
-- RULE-SET,RP_NFSW,REJECT
-- RULE-SET,RP_Block,REJECT
+  - RULE-SET,RP_NSFW,REJECT
+  - RULE-SET,RP_Block,REJECT
 
+  - RULE-SET,RP_Prio,My Traffic
 
-- RULE-SET,RP_Prio,My Traffic
-- RULE-SET,RP_NSFW,NFSW
+  - RULE-SET,RP_Game,Gaming
 
-- RULE-SET,RP_Game,Gaming
+  - RULE-SET,RP_Youtube,SG
+  - RULE-SET,RP_Tiktok,SG
+  - RULE-SET,RP_Facebook,SG
 
-- RULE-SET,RP_Youtube,SG
-- RULE-SET,RP_Tiktok,SG
-- RULE-SET,RP_Facebook,SG
+  - RULE-SET,RP_Instagram,ID
+  - RULE-SET,RP_Whatsapp,ID
+  - RULE-SET,RP_ID,ID
 
-- RULE-SET,RP_Instagram,ID
-- RULE-SET,RP_Whatsapp,ID
-- RULE-SET,RP_ID,ID
+  - RULE-SET,RP_Google,SG
 
-- RULE-SET,RP_Google,SG
+  - RULE-SET,RP_Special,Special
 
-- RULE-SET,RP_Special,Special
-
-- RULE-SET,RP_Umum,My Traffic
-- MATCH,My Traffic
+  - RULE-SET,RP_Umum,My Traffic
+  - MATCH,My Traffic
