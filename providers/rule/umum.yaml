@@ -3,12 +3,6 @@ payload:
   # --- KEYWORDS ---
   - DOMAIN-KEYWORD,servertest
   
-  # --- DOMAIN SUFFIX ---
-  - DOMAIN-SUFFIX, 
-  
-  # --- DOMAIN ---
-  - DOMAIN,
-  
   # --- PORT ---
   - DST-PORT,21
   - DST-PORT,22
