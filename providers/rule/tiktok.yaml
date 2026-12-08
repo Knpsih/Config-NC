@@ -11,6 +11,3 @@ payload:
   # --- DOMAIN SUFFIX ---
   - DOMAIN-SUFFIX,byteicdn.com
   - DOMAIN-SUFFIX,ibyteimg.com
-  
-  # --- DOMAIN ---
-  - DOMAIN,
