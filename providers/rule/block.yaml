@@ -1,28 +1,26 @@
 payload:
 
-  # --- KEYWORDS ---
-  - DOMAIN-KEYWORD,ads
+  # --- DOMAIN KEYWORD ---
+  - AND,((DOMAIN-KEYWORD,ads),(NOT,((DOMAIN-REGEX,loads|threads|heads|leads|reads|roads|pads|spreads))))
   - DOMAIN-KEYWORD,advertising
   - DOMAIN-KEYWORD,doubleclick
   - DOMAIN-KEYWORD,adservice
   - DOMAIN-KEYWORD,pangle
   - DOMAIN-KEYWORD,pglstatp
   - DOMAIN-KEYWORD,analytics
-  
+
   # --- DOMAIN SUFFIX ---
   - DOMAIN-SUFFIX,viiraipj.com
   - DOMAIN-SUFFIX,upsidedownrightside.com
   - DOMAIN-SUFFIX,luckyorange.com
   - DOMAIN-SUFFIX,hotjar.com
   - DOMAIN-SUFFIX,bugsnag.com
-  - DOMAIN-SUFFIX,
-  - DOMAIN-SUFFIX,
-  - DOMAIN-SUFFIX,
-  
+
+  - DOMAIN-SUFFIX,applovin.com
+  - DOMAIN-SUFFIX,applvn.com
+
   # --- DOMAIN ---
   - DOMAIN,analytics.google.com
-  - DOMAIN,api.bugsnag.com
-  - DOMAIN,app.bugsnag.com
   - DOMAIN,browser.sentry-cdn.com
   - DOMAIN,app.getsentry.com
   - DOMAIN,business-api.tiktok.com
@@ -36,7 +34,7 @@ payload:
   - DOMAIN,widgets.pinterest.com
   - DOMAIN,tracking.india.miui.com
   - DOMAIN,an.facebook.com
-  
+
   - DOMAIN,media.net
   - DOMAIN,static.media.net
   - DOMAIN,mouseflow.com
@@ -44,17 +42,9 @@ payload:
   - DOMAIN,api.mouseflow.com
   - DOMAIN,tools.mouseflow.com
   - DOMAIN,cdn-test.mouseflow.com
-  - DOMAIN,cdn-test.mouseflow.com
-  - DOMAIN,api.luckyorange.com
-  - DOMAIN,realtime.luckyorange.com
-  - DOMAIN,cdn.luckyorange.com
   - DOMAIN,upload.luckyorange.net
   - DOMAIN,cs.luckyorange.net
   - DOMAIN,settings.luckyorange.net
-  - DOMAIN,adm.hotjar.com
-  - DOMAIN,insights.hotjar.com
-  - DOMAIN,script.hotjar.com
-  - DOMAIN,surveys.hotjar.com
   - DOMAIN,freshmarketer.com
   - DOMAIN,fwtracks.freshmarketer.com
   - DOMAIN,events.reddit.com
@@ -77,7 +67,6 @@ payload:
   - DOMAIN,logbak.hicloud.com
   - DOMAIN,smetrics.samsung.com
   - DOMAIN,samsung-com.112.2o7.net
-  - DOMAIN,samsung-com.112.2o7.net
   - DOMAIN,analytics-api.samsunghealthcn.com
   - DOMAIN,analytics.pointdrive.linkedin.com
   - DOMAIN,analytics.yahoo.com
@@ -87,10 +76,7 @@ payload:
   - DOMAIN,trk.pinterest.com
   - DOMAIN,claritybt.freshmarketer.com
   - DOMAIN,adtago.s3.amazonaws.com
-  - DOMAIN,
-  - DOMAIN,
-  - DOMAIN,
-  - DOMAIN,
-  - DOMAIN,
-  - DOMAIN,
-  - DOMAIN,
+
+  - DOMAIN,rt.applovin.com
+  - DOMAIN,prod-mediate-events.applovin.com
+  - DOMAIN-REGEX,^mon[-.].*\.byteintlapi\.com$
